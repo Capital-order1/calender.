@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>📚 الصف الثالث الإعدادي</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --bg:#f5f6fa;
+  --card:#fff;
+  --accent:#2ecc71;
+  --danger:#e74c3c;
+  --muted:#777;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:"Tajawal",sans-serif;
+  background:var(--bg);
+  color:#222;
+  padding:20px;
+  transition:background 0.5s;
+  overflow-x:hidden;
+}
+header{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-bottom:20px;
+}
+h1{
+  text-align:center;
+  margin:0;
+  font-size:28px;
+  color:#213547;
+}
+.stats{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.stat{
+  background:var(--card);
+  padding:12px 16px;
+  border-radius:16px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.1);
+  min-width:120px;
+  text-align:center;
+  transition:transform .3s,box-shadow .3s;
+}
+.stat:hover{
+  transform:scale(1.05);
+  box-shadow:0 6px 18px rgba(0,0,0,0.15);
+}
+.stat .label{
+  font-size:12px;
+  color:#556;
+  display:block;
+}
+.stat .value{
+  font-weight:700;
+  font-size:16px;
+  margin-top:6px;
+}
+.controls{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  margin-top:10px;
+}
+.controls input[type=number]{
+  width:100px;
+  padding:8px;
+  border-radius:10px;
+  border:1px solid #d6d6d6;
+  text-align:center;
+}
+.btn{
+  padding:8px 14px;
+  border-radius:12px;
+  border:0;
+  cursor:pointer;
+  font-weight:600;
+  transition:transform .2s,box-shadow .2s;
+}
+.btn:active{
+  transform:scale(.95);
+}
+.btn-green{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 3px 10px rgba(46,204,113,0.4);
+}
+.btn-red{
+  background:var(--danger);
+  color:#fff;
+  box-shadow:0 3px 10px rgba(231,76,60,0.4);
+}
+.progress{
+  height:18px;
+  background:#e6e6e6;
+  border-radius:12px;
+  overflow:hidden;
+  margin-top:12px;
+  max-width:600px;
+  margin-left:auto;
+  margin-right:auto;
+  transition:background 0.3s;
+}
+.progress .bar{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--accent),#27ae60);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  transition:width .5s,background .3s;
+}
+main{
+  margin-top:25px;
+}
+.section{
+  margin-bottom:30px;
+  padding:10px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.9);
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+.section h2{
+  text-align:center;
+  margin:0 0 14px;
+  font-size:16px;
+  color:#2d4152;
+  border-bottom:1px solid #e3e3e3;
+  padding-bottom:6px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(60px,1fr));
+  gap:12px;
+}
+.day{
+  background:var(--card);
+  border:1px solid #e3e3e3;
+  border-radius:16px;
+  padding:10px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  position:relative;
+  aspect-ratio:1/1;
+  transition:transform .2s,box-shadow .2s,background .3s,color .3s;
+}
+.day:hover{
+  transform:scale(1.1);
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+.day .d1{
+  font-weight:700;
+  font-size:14px;
+  text-align:center;
+}
+.day .d2{
+  font-size:11px;
+  color:#666;
+}
+.day .emoji{
+  font-size:20px;
+  margin-top:6px;
+}
+.day.done{
+  background:var(--danger);
+  color:#fff;
+  border-color:#c0392b;
+  box-shadow:0 6px 18px rgba(192,57,43,0.25);
+}
+.day.done.animate{
+  animation:pop 0.3s ease;
+}
+.day.done::after{
+  content:"✓";
+  position:absolute;
+  top:-6px;
+  right:-6px;
+  background:#fff;
+  color:var(--danger);
+  padding:3px 6px;
+  border-radius:999px;
+  font-weight:800;
+  font-size:12px;
+}
+.day.today{
+  border:3px solid #27ae60;
+}
+@keyframes pop{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.3);}
+  100%{transform:scale(1);}
+}
+.confetti{
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:var(--accent);
+  top:0;
+  pointer-events:none;
+  animation:fall 1s linear forwards;
+}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);}
+  100%{transform:translateY(300px) rotate(360deg);opacity:0;}
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:18px;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 الصف الثالث الإعدادي</h1>
+<div class="stats">
+  <div class="stat"><span class="label">المدة</span><span id="duration" class="value">0</span></div>
+  <div class="stat"><span class="label">✅ انتهى</span><span id="done" class="value">0</span></div>
+  <div class="stat"><span class="label">⏳ متبقي</span><span id="left" class="value">0</span></div>
+</div>
+<div class="progress"><div id="progressBar" class="bar">0%</div></div>
+<div class="controls">
+<label><span style="display:block;font-size:12px;color:#556;margin-bottom:4px">عدد الأيام</span>
+<input id="durationInput" type="number" min="1" max="9999"></label>
+<button class="btn btn-green" id="btnMarkAll">✔ علّم الكل</button>
+<button class="btn btn-red" id="btnClearAll">✖ امسح الكل</button>
+</div>
+</header>
+
+<main id="sections"></main>
+<footer>💡 الحفظ تلقائي في المتصفح.</footer>
+
+<script>
+const STORAGE_KEY="day-tracker-final";
+let duration=279;
+let completed=new Set();
+const emojis=["📘","📗","📕","📙","📓","📔","📝","✏️","📒","📚","🔖","📖","🖍️","🖊️","🖋️","✂️","📎","📌","🗂️","🗒️","📑","📇","📝","🖇️","🔬","⚗️","💡","🎨","🎯"];
+const startDate=new Date("2025-09-01");
+
+function load(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    const data=JSON.parse(raw);
+    duration=Number(data.duration)||duration;
+    completed=new Set(Array.isArray(data.completed)?data.completed.map(Number):[]);
+  }catch(e){}
+}
+function save(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({duration,completed:Array.from(completed)}));
+}
+
+function getTodayIndex(){
+  const now=new Date();
+  const diff=now-startDate;
+  const days=Math.floor(diff/(24*60*60*1000))+1;
+  if(days<1) return 0;
+  if(days>duration) return duration;
+  return days;
+}
+function getEmoji(i){
+  return emojis[(i-1)%emojis.length];
+}
+
+function updateStats(){
+  const today=getTodayIndex();
+  const doneDays=new Set(completed);
+  for(let i=1;i<today;i++) doneDays.add(i);
+  document.getElementById("duration").textContent=duration;
+  document.getElementById("done").textContent=doneDays.size;
+  document.getElementById("left").textContent=Math.max(0,duration-doneDays.size);
+  const percent=duration>0?Math.round((doneDays.size/duration)*1000)/10:0;
+  const bar=document.getElementById("progressBar");
+  bar.style.width=percent+"%";
+  bar.textContent=percent+"%";
+  // تدرج ألوان شريط التقدم حسب النسبة
+  const hue=percent*1.2; // 0-100 -> 0-120
+  bar.style.background=`hsl(${hue},80%,50%)`;
+  document.body.style.background=`rgba(46,204,113,${percent/100*0.3 + 0.7})`;
+}
+
+function renderSections(){
+  const container=document.getElementById("sections");
+  container.innerHTML="";
+  const blocks=Math.ceil(duration/30);
+  const todayIndex=getTodayIndex();
+  for(let b=0;b<blocks;b++){
+    const start=b*30+1,end=Math.min(duration,(b+1)*30);
+    const section=document.createElement("section");
+    section.className="section";
+    const title=document.createElement("h2");
+    title.textContent=`📦 من يوم ${start} إلى ${end}`;
+    section.appendChild(title);
+    const grid=document.createElement("div");
+    grid.className="grid";
+    let sectionComplete=true;
+    for(let i=start;i<=end;i++){
+      const day=document.createElement("div");
+      day.className="day";
+      // لون متدرج حسب النسبة
+      const progressRatio=i/duration;
+      const hue=Math.round(progressRatio*120);
+      day.style.background=`hsl(${hue},50%,90%)`;
+      if(i<todayIndex) day.classList.add("done");
+      if(i===todayIndex) day.classList.add("today");
+      if(completed.has(i)) day.classList.add("done");
+      day.innerHTML=`<div class="d1">Day ${i}</div><div class="emoji">${getEmoji(i)}</div><div class="d2">${i}/${duration}</div>`;
+      day.addEventListener("click",()=>{toggleDay(i,day,grid);});
+      grid.appendChild(day);
+      if(!completed.has(i)) sectionComplete=false;
+    }
+    section.appendChild(grid);
+    container.appendChild(section);
+    if(sectionComplete) triggerConfetti(grid);
+  }
+  updateStats();
+}
+
+function triggerConfetti(grid){
+  for(let i=0;i<30;i++){
+    const conf=document.createElement("div");
+    conf.className="confetti";
+    conf.style.left=Math.random()*grid.offsetWidth+'px';
+    conf.style.backgroundColor=`hsl(${Math.random()*360},80%,60%)`;
+    grid.appendChild(conf);
+    setTimeout(()=>{conf.remove();},1000);
+  }
+}
+
+function toggleDay(i,dayElement,grid){
+  if(completed.has(i)) completed.delete(i);
+  else dayElement.classList.add("animate"),completed.add(i);
+  save(); renderSections();
+}
+
+document.getElementById("btnMarkAll").addEventListener("click",()=>{
+  for(let i=1;i<=duration;i++) completed.add(i);
+  save(); renderSections();
+});
+document.getElementById("btnClearAll").addEventListener("click",()=>{
+  completed.clear(); save(); renderSections();
+});
+document.getElementById("durationInput").addEventListener("change",(e)=>{
+  const v=Math.max(1,Math.min(9999,parseInt(e.target.value)||1));
+  duration=v; completed=new Set(Array.from(completed).filter(n=>n<=duration));
+  save(); renderSections();
+});
+
+load(); renderSections();
+setInterval(()=>{renderSections();},60*1000);
+</script>
+</body>
+</html>
